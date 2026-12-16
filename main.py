@@ -1,3 +1,5 @@
+"""Writes this entry's one-line note to entry.txt in the output directory."""
+
 import os
 
 # Holds the exact one-line note submitted to make.fun
@@ -17,6 +19,7 @@ def main():
         f.write(ENTRY + "\n")
 
     os.chmod(tmp, 0o644)
+    # Atomically replace the target file so readers always see a complete entry
     os.replace(tmp, target)
     print(ENTRY)
 
