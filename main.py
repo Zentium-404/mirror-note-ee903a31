@@ -1,11 +1,12 @@
 import os
 
+# Holds the exact one-line note submitted to make.fun
 ENTRY = "Today's plan: low stakes, warm socks, no villains. Brush like it's a big deal anyway."
 
 def main():
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    if os.path.isdir(env_dir) and os.access(env_dir, os.W_OK):
-        out_dir = env_dir
+    out_env = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if os.path.isdir(out_env) and os.access(out_env, os.W_OK):
+        out_dir = out_env
     else:
         out_dir = os.path.dirname(os.path.abspath(__file__))
 
